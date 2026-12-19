@@ -1,65 +1,45 @@
-import {
-  LayoutDashboard,
-  FileText,
-  Code,
-  Mic,
-  Map,
-  BarChart3,
-  Settings,
-  User
-} from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 function Sidebar() {
-  return (
-    <div className="w-64 min-h-screen bg-slate-900 text-white p-6">
+  const menuItems = [
+    { name: "🏠 Dashboard", path: "/dashboard" },
+    { name: "📄 Resume Analyzer", path: "/resume" },
+    { name: "🎤 AI Interview", path: "/interview" },
+    { name: "💻 Coding Assistant", path: "/coding" },
+    { name: "🗺️ Career Roadmap", path: "/roadmap" },
+    { name: "📊 Analytics", path: "/analytics" },
+    { name: "💼 Job Recommendation", path: "/jobs" },
+    { name: "🧩 Skill Gap", path: "/skill-gap" },
+    { name: "⚙️ Settings", path: "/settings" },
+  ];
 
-      <h1 className="text-2xl font-bold mb-10">
+  return (
+    <div className="w-64 min-h-screen bg-blue-700 dark:bg-gray-950 text-white p-5">
+
+      <h1 className="text-2xl font-bold mb-10 text-center">
         AI Career Copilot
       </h1>
 
-      <ul className="space-y-6">
+      <ul className="space-y-3">
 
-        <li className="flex items-center gap-3 hover:text-blue-400 cursor-pointer">
-          <LayoutDashboard size={20} />
-          Dashboard
-        </li>
-
-        <li className="flex items-center gap-3 hover:text-blue-400 cursor-pointer">
-          <FileText size={20} />
-          Resume Analyzer
-        </li>
-
-        <li className="flex items-center gap-3 hover:text-blue-400 cursor-pointer">
-          <Code size={20} />
-          DSA Tracker
-        </li>
-
-        <li className="flex items-center gap-3 hover:text-blue-400 cursor-pointer">
-          <Mic size={20} />
-          AI Interview
-        </li>
-
-        <li className="flex items-center gap-3 hover:text-blue-400 cursor-pointer">
-          <Map size={20} />
-          Roadmap
-        </li>
-
-        <li className="flex items-center gap-3 hover:text-blue-400 cursor-pointer">
-          <BarChart3 size={20} />
-          Analytics
-        </li>
-
-        <li className="flex items-center gap-3 hover:text-blue-400 cursor-pointer">
-          <Settings size={20} />
-          Settings
-        </li>
+        {menuItems.map((item) => (
+          <li key={item.path}>
+            <NavLink
+              to={item.path}
+              className={({ isActive }) =>
+                `block px-4 py-3 rounded-lg transition-all duration-200 ${
+                  isActive
+                    ? "bg-white text-blue-700 font-semibold shadow-md"
+                    : "hover:bg-blue-600 dark:hover:bg-gray-800"
+                }`
+              }
+            >
+              {item.name}
+            </NavLink>
+          </li>
+        ))}
 
       </ul>
-
-      <div className="mt-20 border-t border-gray-700 pt-5 flex items-center gap-3">
-        <User size={20} />
-        Bhagya Kiran
-      </div>
 
     </div>
   );

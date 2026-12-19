@@ -6,41 +6,46 @@ import TodaysGoals from "../components/TodaysGoals";
 
 function Dashboard() {
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex">
 
       {/* Sidebar */}
       <Sidebar />
 
       {/* Main Content */}
-      <div className="flex-1 p-6">
+      <div className="flex-1 bg-gray-100 dark:bg-gray-900 min-h-screen text-gray-900 dark:text-white">
 
-        {/* Navbar */}
         <Navbar />
 
-        {/* Welcome */}
-        <div className="mt-8">
-          <h1 className="text-3xl font-bold">
-            Welcome Back, Bhagya 👋
-          </h1>
+        <div className="p-6">
 
-          <p className="text-gray-500 mt-2">
-            Here's your AI Career Dashboard
-          </p>
+          {/* Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <StatCard title="Resume Score" value="92%" />
+
+            <StatCard title="Interview Score" value="85%" />
+
+            <StatCard title="Coding Progress" value="78%" />
+
+            <StatCard title="Learning Streak" value="15 Days" />
+
+            <StatCard title="Applications" value="18" />
+
+            <StatCard title="Completed Tasks" value="42" />
+
+          </div>
+
+          {/* Chart */}
+          <div className="mt-8">
+            <ProgressChart />
+          </div>
+
+          {/* Goals */}
+          <div className="mt-8">
+            <TodaysGoals />
+          </div>
+
         </div>
-
-        {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-
-          <StatCard title="ATS Score" value="82%" />
-          <StatCard title="DSA Progress" value="65%" />
-          <StatCard title="Interview Score" value="78%" />
-          <StatCard title="Projects" value="3" />
-          <StatCard title="Company Readiness" value="Amazon" />
-          <StatCard title="Today's Task" value="Solve Arrays" />
-
-        </div>
-        <ProgressChart />
-        <TodaysGoals />
 
       </div>
 

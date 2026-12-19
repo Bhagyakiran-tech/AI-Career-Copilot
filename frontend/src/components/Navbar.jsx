@@ -1,37 +1,20 @@
-import {
-  Bell,
-  Search,
-  Moon,
-  UserCircle
-} from "lucide-react";
-
 function Navbar() {
   return (
-    <div className="bg-white rounded-xl shadow-md p-4 flex justify-between items-center">
+    <div className="h-16 bg-white dark:bg-gray-800 border-b dark:border-gray-700 flex items-center justify-between px-8">
 
-      <h2 className="text-2xl font-bold text-slate-800">
-        Dashboard
+      <h2 className="text-xl font-semibold text-gray-800 dark:text-white">
+        AI Career Copilot
       </h2>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
 
-        <div className="flex items-center border rounded-lg px-3 py-2">
+        <span className="text-gray-600 dark:text-gray-300">
+          Welcome 👋
+        </span>
 
-          <Search size={18} className="text-gray-500" />
-
-          <input
-            type="text"
-            placeholder="Search..."
-            className="ml-2 outline-none"
-          />
-
+        <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+          BK
         </div>
-
-        <Bell className="cursor-pointer" />
-
-        <Moon className="cursor-pointer" />
-
-        <UserCircle size={34} />
 
       </div>
 

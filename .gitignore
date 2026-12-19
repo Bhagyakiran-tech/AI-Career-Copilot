@@ -1,19 +1,27 @@
+
 # Python
-**/__pycache__/
-**/*.pyc
-
-# Node.js
-**/node_modules/
-
-# React build
-**/dist/
-**/build/
+.venv/
+.venv-1/
+__pycache__/
+*.pyc
 
 # Environment variables
 .env
+.env.*
+!.env.example
 
-# VS Code
+# Node
+node_modules/
+frontend/node_modules/
+
+# Build
+dist/
+frontend/dist/
+
+# IDE
 .vscode/
+.idea/
 
-# Logs
-*.log
+# System
+.DS_Store
+Thumbs.db
