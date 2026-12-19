@@ -3,6 +3,8 @@ import axios from "axios";
 import Sidebar from "../components/sidebar";
 import Navbar from "../components/Navbar";
 
+const API = import.meta.env.VITE_API_URL;
+
 function CodingAssistant() {
   const [resume, setResume] = useState(null);
   const [jobDescription, setJobDescription] = useState("");
@@ -41,7 +43,10 @@ function CodingAssistant() {
     setFavorites({});
 
     try {
-      const response = await axios.post("http://127.0.0.1:8000/coding", formData);
+      const response = await axios.post(
+  `${import.meta.env.VITE_API_URL}/coding`,
+  formData
+);
       const generatedQuestions = response.data.questions || [];
 
       if (generatedQuestions.length !== requestedCount) {

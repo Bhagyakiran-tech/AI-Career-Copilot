@@ -3,6 +3,8 @@ import axios from "axios";
 import Sidebar from "../components/sidebar";
 import Navbar from "../components/Navbar";
 
+const API = import.meta.env.VITE_API_URL;
+
 function JobRecommendation() {
   const [resume, setResume] = useState(null);
   const [jobs, setJobs] = useState([]);
@@ -21,7 +23,7 @@ function JobRecommendation() {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/jobs",
+        `${import.meta.env.VITE_API_URL}/jobs`,
         formData
       );
 

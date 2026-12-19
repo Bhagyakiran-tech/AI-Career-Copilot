@@ -3,6 +3,8 @@ import axios from "axios";
 import Sidebar from "../components/sidebar";
 import Navbar from "../components/Navbar";
 
+const API = import.meta.env.VITE_API_URL;
+
 function Roadmap() {
   const [resume, setResume] = useState(null);
   const [jobDescription, setJobDescription] = useState("");
@@ -36,12 +38,11 @@ function Roadmap() {
     setLoading(true);
     setRoadmap([]);
 
-    try {
-      const response = await axios.post(
-        "http://127.0.0.1:8000/roadmap",
-        formData
-      );
-
+   try {
+  const response = await axios.post(
+    `${import.meta.env.VITE_API_URL}/roadmap`,
+    formData
+  );
       setRoadmap(response.data.roadmap || []);
       setDuration(response.data.estimated_duration || "");
 

@@ -3,6 +3,8 @@ import { useState } from "react";
 import axios from "axios";
 import MainLayout from "../layouts/MainLayout";
 
+const API = import.meta.env.VITE_API_URL;
+
 function Interview() {
   const [role, setRole] = useState("");
   const [experience, setExperience] = useState("Fresher");
@@ -25,10 +27,10 @@ function Interview() {
     setQuestions([]);
 
     try {
-      const response = await axios.post(
-        "http://127.0.0.1:8000/interview",
-        formData
-      );
+  const response = await axios.post(
+    `${import.meta.env.VITE_API_URL}/interview`,
+    formData
+  );
 
       setQuestions(response.data.questions || []);
 

@@ -3,6 +3,8 @@ import axios from "axios";
 import Sidebar from "../components/sidebar";
 import Navbar from "../components/Navbar";
 
+const API = import.meta.env.VITE_API_URL;
+
 function SkillGap() {
   const [resume, setResume] = useState(null);
   const [jobDescription, setJobDescription] = useState("");
@@ -22,10 +24,10 @@ function SkillGap() {
     setLoading(true);
 
     try {
-      const response = await axios.post(
-        "http://127.0.0.1:8000/skill-gap",
-        formData
-      );
+  const response = await axios.post(
+    `${import.meta.env.VITE_API_URL}/skill-gap`,
+    formData
+  );
 
       setSkillGap(response.data);
     } catch (error) {

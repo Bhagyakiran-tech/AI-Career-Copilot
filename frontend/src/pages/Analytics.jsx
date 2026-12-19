@@ -4,6 +4,7 @@ import axios from "axios";
 import Sidebar from "../components/sidebar";
 import Navbar from "../components/Navbar";
 import AnalyticsChart from "../components/AnalyticsChart";
+const API = import.meta.env.VITE_API_URL;
 
 function Analytics() {
 
@@ -22,7 +23,7 @@ function Analytics() {
 formData.append("user_id", "default");
 
 const response = await axios.post(
-  "http://127.0.0.1:8000/analytics",
+  `${import.meta.env.VITE_API_URL}/analytics`,
   formData
 );
 
